@@ -107,6 +107,123 @@
             font-weight: 400;
         }
 
+        /* <CHANGE> Added year filter buttons styling */
+        .year-filter-wrapper {
+            margin-bottom: 24px;
+            padding: 16px;
+            background: linear-gradient(145deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .year-filter-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .year-filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .year-filter-btn {
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--white);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .year-filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .year-filter-btn:hover::before {
+            left: 100%;
+        }
+
+        .year-filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .year-filter-btn.active {
+            background: var(--primary-gradient);
+            color: var(--white);
+            border-color: transparent;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .year-filter-btn.active::after {
+            content: '✓';
+            margin-left: 6px;
+            font-weight: bold;
+        }
+
+        .no-data-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .no-data-message i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .no-data-message h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .no-data-message p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* </CHANGE> */
+
         .subjectection-card {
             background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid var(--medium-gray);
@@ -358,11 +475,6 @@
             animation: fadeIn 0.3s ease-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
         .subjectection-modal.active {
             display: flex;
         }
@@ -501,12 +613,20 @@
             }
 
             .subjectection-close-button {
-                font-size: 2rem;
-                top: 15px;
+                font-size: 5rem;
+                top: 50px;
                 right: 20px;
                 width: 40px;
                 height: 40px;
+                color: red;
             }
+
+            /* <CHANGE> Responsive year filter buttons */
+            .year-filter-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            /* </CHANGE> */
         }
 
         /* Loading Animation */
@@ -531,14 +651,32 @@
             <h1 class="subjectection-title">বিষয়সমূহ</h1>
             <p class="subjectection-subtitle">আপনার একাডেমিক বিষয়গুলি এক্সপ্লোর করুন</p>
         </div>
-        <!-- Subject cards will be dynamically added here by JavaScript -->
+
+        <!-- <CHANGE> Added year filter section -->
+        <div class="year-filter-wrapper">
+            <div class="year-filter-title">বর্ষ নির্বাচন করুন</div>
+            <div class="year-filter-buttons">
+                <button class="year-filter-btn active" data-year="1">প্রথম বর্ষ</button>
+                <button class="year-filter-btn" data-year="2">দ্বিতীয় বর্ষ</button>
+                <button class="year-filter-btn" data-year="3">তৃতীয় বর্ষ</button>
+                <button class="year-filter-btn" data-year="4">চতুর্থ বর্ষ</button>
+                <button class="year-filter-btn" data-year="masters">মাস্টার্স</button>
+            </div>
+        </div>
+         </CHANGE> 
+
+        <!-- <CHANGE> Added content wrapper for dynamic content -->
+        <div id="subjects-content-wrapper">
+             Subject cards will be dynamically added here by JavaScript 
+        </div>
+         </CHANGE> 
     </div>
 
     <div id="subjectection-image-modal" class="subjectection-modal">
         <span class="subjectection-close-button">&times;</span>
         <div class="subjectection-modal-content">
             <h2 id="subjectection-modal-subject-name"></h2>
-            <img id="subjectection-modal-image" src="" alt="Syllabus Image">
+            <img id="subjectection-modal-image" src="/placeholder.svg" alt="Syllabus Image">
             <div style="text-align: center;">
                 <a id="subjectection-download-image" href="" download>
                     <i class="fas fa-download"></i>
@@ -551,6 +689,8 @@
     <script>
         // Define subject data with enhanced structure
         const subjectsData = [
+            
+
             {
                 name: "বলবিদ্যা",
                 indexLink: "https://manus.im/share/file/454a31df-fb61-4d59-b994-5163039125ee",
@@ -1168,7 +1308,7 @@
                 }
             },
             {
-                name: "ফান্ডামেন্টাল অফ ম্যাথমেটিক্স( নন মেজর )",
+                name: "ফাউন্ডেশন অফ ম্যাথমেটিক্স( নন মেজর )",
                 indexLink: "https://manus.im/share/file/be2bfff7-f48d-4297-869a-b048bb1724b1",
                 syllabusImage: "https://i.imgur.com/auqyAzB.jpeg",
                 chapters: {
@@ -2231,21 +2371,37 @@
 }
             },
             {
-                name: "তথ্য ও যোগাযোগ প্রযুক্তি",
-                indexLink: null,
-                syllabusImage: "https://i.imgur.com/0azdxBX.jpeg",
-                chapters: {
-    "অধ্যায় ১": "আইসিটি এবং কম্পিউটার সিস্টেম পরিচিতি",
-    "অধ্যায় ২": "কম্পিউটার হার্ডওয়্যার এবং সফটওয়্যার",
-    "অধ্যায় ৩": "ওয়ার্ড প্রসেসিং অ্যাপ্লিকেশন পরিচিতি",
-    "অধ্যায় ৪": "স্প্রেডশিট অ্যাপ্লিকেশন",
-    "অধ্যায় ৫": "প্রেজেন্টেশন অ্যাপ্লিকেশন",
-    "অধ্যায় ৬": "প্রাইভেসি এবং সিকিউরিটি",
-    "অধ্যায় ৭": "ইন্টারনেট ব্যবহার",
-    "অধ্যায় ৮": "উদীয়মান প্রযুক্তি, ডাটা অ্যানালিটিক্স, এ আই"
-  
-}
-            },
+    name: "তথ্য ও যোগাযোগ প্রযুক্তি",
+    indexLink: null,
+    syllabusImage: "https://i.imgur.com/0azdxBX.jpeg",
+    chapters: {
+        "অধ্যায় ১": [
+            "আইসিটি এবং কম্পিউটার সিস্টেম পরিচিতি"
+        ],
+        "অধ্যায় ২": [
+            "কম্পিউটার হার্ডওয়্যার এবং সফটওয়্যার"
+        ],
+        "অধ্যায় ৩": [
+            "ওয়ার্ড প্রসেসিং অ্যাপ্লিকেশন পরিচিতি"
+        ],
+        "অধ্যায় ৪": [
+            "স্প্রেডশিট অ্যাপ্লিকেশন"
+        ],
+        "অধ্যায় ৫": [
+            "প্রেজেন্টেশন অ্যাপ্লিকেশন"
+        ],
+        "অধ্যায় ৬": [
+            "প্রাইভেসি এবং সিকিউরিটি"
+        ],
+        "অধ্যায় ৭": [
+            "ইন্টারনেট ব্যবহার"
+        ],
+        "অধ্যায় ৮": [
+            "উদীয়মান প্রযুক্তি, ডাটা অ্যানালিটিক্স, এ আই"
+        ]
+    }
+},
+
             {
                 name: "তথ্য ও যোগাযোগ প্রযুক্তি (ব্যবহারিক)",
                 indexLink: null,
@@ -2266,11 +2422,62 @@
 
         // Get DOM elements
         const subjectectionContainer = document.querySelector('.subjectection-container');
+        const subjectsContentWrapper = document.getElementById('subjects-content-wrapper');
         const subjectectionImageModal = document.getElementById('subjectection-image-modal');
         const subjectectionModalSubjectName = document.getElementById('subjectection-modal-subject-name');
         const subjectectionModalImage = document.getElementById('subjectection-modal-image');
         const subjectectionDownloadImage = document.getElementById('subjectection-download-image');
         const subjectectionCloseButton = document.querySelector('.subjectection-close-button');
+
+        // <CHANGE> Year filter functionality
+        const yearFilterButtons = document.querySelectorAll('.year-filter-btn');
+        let currentYear = '1'; // Default to first year
+
+        yearFilterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const selectedYear = button.getAttribute('data-year');
+                
+                // Update active button
+                yearFilterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Update current year and render content
+                currentYear = selectedYear;
+                renderYearContent(selectedYear);
+            });
+        });
+
+        function renderYearContent(year) {
+            // Clear existing content
+            subjectsContentWrapper.innerHTML = '';
+            
+            if (year === '1') {
+                // Show first year subjects
+                subjectsData.forEach((subject, index) => {
+                    setTimeout(() => {
+                        subjectsContentWrapper.appendChild(createSubjectCard(subject, index));
+                    }, index * 100);
+                });
+            } else {
+                // Show no data message for other years
+                const yearNames = {
+                    '2': 'দ্বিতীয় বর্ষ',
+                    '3': 'তৃতীয় বর্ষ',
+                    '4': 'চতুর্থ বর্ষ',
+                    'masters': 'মাস্টার্স'
+                };
+                
+                const noDataDiv = document.createElement('div');
+                noDataDiv.classList.add('no-data-message');
+                noDataDiv.innerHTML = `
+                    <i class="fas fa-info-circle"></i>
+                    <h3>${yearNames[year]} এর জন্য তথ্য নেই</h3>
+                    <p>এই বর্ষের জন্য এখনো কোনো তথ্য আপডেট করা হয়নি। শীঘ্রই আপডেট করা হবে।</p>
+                `;
+                subjectsContentWrapper.appendChild(noDataDiv);
+            }
+        }
+        // </CHANGE>
 
         // Enhanced notification system
         function showNotification(message, type = 'info') {
@@ -2432,12 +2639,9 @@
             return card;
         }
 
-        // Populate subject cards with staggered animation
-        subjectsData.forEach((subject, index) => {
-            setTimeout(() => {
-                subjectectionContainer.appendChild(createSubjectCard(subject, index));
-            }, index * 100);
-        });
+        // <CHANGE> Initialize with first year content on page load
+        renderYearContent('1');
+        // </CHANGE>
 
         // Enhanced modal close functionality
         function closeModal() {
@@ -2475,4 +2679,3 @@
     </script>
 </body>
 </html>
-
